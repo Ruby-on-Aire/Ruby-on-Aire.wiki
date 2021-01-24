@@ -28,11 +28,11 @@ interactive data repositories.
 
 ## Important documents
 
-### [Frequently Asked Questions](FAQ)
+### [[Frequently Asked Questions]]
 
 ### Philosophy and Design
 
-* [The Aire Philosophy](philosophy) -- The original design document, composed in 2016, five years before development started.
+* [[The Aire Philosophy]] -- The original design document, composed in 2016, five years before development started.
 
 ### Implementation Standards
 
