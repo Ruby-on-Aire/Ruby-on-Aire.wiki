@@ -1,7 +1,7 @@
 # <img src="https://github.com/Ruby-on-Aire/Ruby-on-Aire/blob/main/graphics/Ruby-on-Aire-icon.png" alt="Logo" width="50" /> Ruby on Aire
 
 ***Ruby on Aire*** is a lightweight content-management system 
-that is designed from the first to automatically takes care 
+that is designed from the first to automatically take care 
 of the safety and integrity of the content. Backups and mirroring 
 are built into the system. All data is under transaction control 
 with full capabilities to roll back or merge changes. Every effort is
