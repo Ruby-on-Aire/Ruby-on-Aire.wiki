@@ -26,7 +26,7 @@ once it includes the features destined for the next release (i.e. *x*.*y*.0).
 The commits on the **release** branches are for bug fixes and are tagged "v*x*.*y*.0-beta-*n*". 
 Once the **release** branch is fully tested, it is released by merging it into **main**
 (and also back into **develop**). After that, the **release** branch can be deleted.
-5. **hotfix**: A branch named **hotfix-**<description> can be created from a **support** branch 
+5. **hotfix**: A branch named **hotfix-**\<description\> can be created from a **support** branch 
 to fix a bug that cannot wait for the next release. The **hotfix** branch should be created from the
 earliest **support** branch to which it applies. It can then be merged into later **support** branches, 
 to the **release** branch, and to the **develop** branch if necessary.
@@ -34,5 +34,5 @@ to the **release** branch, and to the **develop** branch if necessary.
 Feature branches can have any name that does not conflict with one of the standard names.
 They usually live in a developer's workspace, although they can be shared by several developers.
 Features branches are merged into develop (usually via a pull request) before being added to a **release** branch.
-7. **pull-**<feature> branches are created to manage requests to pull features into the **develop** branch.
+7. **pull-**\<feature\> branches are created to manage requests to pull features into the **develop** branch.
 
