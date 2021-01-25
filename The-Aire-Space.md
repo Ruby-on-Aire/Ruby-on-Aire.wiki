@@ -18,7 +18,7 @@ Synchronization fails when a transaction fails to reach one of the clones,
 either due to network delays, or network disconnection or failure.
 In all cases, the synchronization can be restored when the network connection
 is restored and the missing transactions are delivered. 
-When syncrhonization is restored, all previously unshared transactions
+When synchronization is restored, all previously unshared transactions
 need to be merged into a single transaction sequence.
 This is usually accomplished without trouble, 
 but occasionally there will be conflicts caused by two different clones
