@@ -19,13 +19,8 @@ see or operate on any data that is committed prior to that time. Each transactio
 track of all the data it references, and all the changes it makes. When the transaction
 completes, all of the changes it makes are committed as of the time it completes.
 A transaction may also be canceled, in which case all of its changes are discarded.
-
-This is accomplished by having each data element (an Aire Cell) maintain a history of
-the values assigned to it, with each value also linked to the transaction that set it.
-Each transaction is linked to two values in the history: the *initial* value
-(which is the most recent value committed prior to the start of the transaction), and
-the *updated* value (the the most recent value set by that transaction).
-
+This is accomplished by maintaining a history of
+the values assigned to each Aire Cell by each transaction. 
 When a transaction is committed, all *updated* values are flagged as *committed*.
 
 It is possible for several transactions to overlap in time and update the same Aire Cell.
@@ -44,4 +39,40 @@ The receiving Aire Space attempts to merge the transaction into its transaction 
 This can result in recognition and resolution of further conflicts.
 
 See the document [[Transaction Propagation]] for further details.
+
+## Transaction Operation
+
+A transaction is initiated by a Ruby Process. 
+This process controls the transaction until it is cancelled or committed.
+The controlling process may share the transaction with other processes 
+if some things need to be done in the background or in parallel.
+The important thing is that any given process is only working on one transaction at a time.
+This allows the transaction to be shared as a global object.
+
+The data being handled by the transaction resides in the Aire Space, which is subdivided into Aire Cells.
+A Cell holds a single value, its defining formula, its dependencies, and its history. 
+An Aire Cell may be a container for other Cells. In fact, the Aire Space itself may be considered a Cell
+that contains everything else in the space.
+The Space and all of its Cells reside in permanent shared memory (e.g. disk space) where they can be
+accessed and modified by any process that is working in the Space. 
+
+To work in the Space, a process must initiate a Transaction. 
+The Transaction is given an "initial" timestamp which can be guaranteed 
+to be unique for all Transactions initiated on the same host. 
+This can be guaranteed by the Network Time Protocol (NTP).
+Initiating a transaction also reads a copy of the root cell of the Aire Space.
+
+The Space is organized as a collection of Cells that contain references to other Cells. 
+The root Cell is the Aire Space itself. When a Transaction follows one of those references,
+the referenced Cell is loaded into local memory. along with its value _as of the time_ that the
+transaction was initiated. This is the value set by the most recent transaction that updated
+that Cell and committed its changes prior to the initiation of the new transaction.
+If some other transaction commits new values while our transaction is running,
+we take note of the fact as a possible source of conflict.
+
+As the transaction runs and makes changes to Cell values, it changes its local copies only.
+When it is ready to be committed, all these changes are collected and written back to the
+Aire Space. At that time, any conflicts with overlapping transactions should be resolved.
+If the transaction is cancelled, the local changes are simply discarded.
+
 
